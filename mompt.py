@@ -67,7 +67,7 @@ if user_input := st.chat_input("고민이 뭐야 말해봐"):
         # AI 답변 생성 및 말풍선 표시
         with st.chat_message("assistant"):
             response = client.chat.completions.create(
-                model="llama-3.3-70b-versatile",
+                model="openai/gpt-oss-120b",
                 messages=st.session_state.messages,
             )
             answer = response.choices[0].message.content or ""
