@@ -38,27 +38,26 @@ system_prompt = """
 
 first_question = "딸~ 요즘 고민 있어?"
 
-#대화기록 초기화
-if "message" not in st.session_state:
+# 대화기록 초기화 ("messages" 복수형으로 통일!)
+if "messages" not in st.session_state:
     st.session_state.messages = [
         {"role": "system", "content": system_prompt},
         {"role": "assistant", "content": first_question},
     ]
 
-#화면에 이전 대화 말풍선 표시
+# 화면에 이전 대화 말풍선 표시
 for msg in st.session_state.messages:
     if msg["role"] != "system":
         with st.chat_message(msg["role"]):
             st.markdown(msg["content"])
-            
 
-#채팅 입력창
+# 채팅 입력창
 if user_input := st.chat_input("고민이 뭐야 말해봐"):
     st.session_state.messages.append({"role": "user", "content": user_input})
     with st.chat_message("user"):
         st.markdown(user_input)
-        
-# 종료 인사 처리
+
+    # 종료 인사 처리
     if user_input.strip() in ["고마워", "엄마 사랑해", "끝", "종료"]:
         farewell = "딸~ 고민이 좀 풀렸어? 언제든 힘들면 또 찾아와. 엄마가 많이 사랑해."
         st.session_state.messages.append({"role": "assistant", "content": farewell})
@@ -68,7 +67,7 @@ if user_input := st.chat_input("고민이 뭐야 말해봐"):
         # AI 답변 생성 및 말풍선 표시
         with st.chat_message("assistant"):
             response = client.chat.completions.create(
-                model="llama-3.3-70b-versatile",  # 한국어 자연스러운 모델
+                model="llama-3.3-70b-versatile",
                 messages=st.session_state.messages,
             )
             answer = response.choices[0].message.content or ""
